@@ -54,4 +54,5 @@ def terceros() -> list[SkillTercero]:
     return [
         SkillTercero("hallmark", "https://github.com/Nutlope/hallmark"),
         SkillTercero("impeccable", "https://github.com/pbakaus/impeccable"),
+        SkillTercero("stack-diagram", "https://github.com/caru-ini/stack-diagram"),
     ]

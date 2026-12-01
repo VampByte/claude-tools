@@ -34,6 +34,13 @@ Skills que uso pero que no se copian aquí: tienen varios archivos propios y las
 | --- | --- | --- | --- |
 | `hallmark` (v2.0.0) | Diseño de sitios y páginas nuevas para que se vean diseñados y no generados: dirección visual, tokens de color y tipografía, y un linter (`sloplint`) que revisa el resultado. | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT |
 | `impeccable` (v4.7.0) | Diseño y mejora de interfaces: diseñar, rediseñar, criticar, auditar, pulir, simplificar o animar sitios, dashboards, componentes y pantallas móviles; también documenta sistemas de diseño (`DESIGN.md`). | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Sin verificar (no trae `LICENSE` en la copia instalada) |
+| `stack-diagram` (v0.8.0) | Diagramas de arquitectura y stack con logos oficiales; entrega HTML autocontenido, PNG o componente React. | [caru-ini/stack-diagram](https://github.com/caru-ini/stack-diagram) | MIT (fuentes: SIL OFL 1.1) |
+
+**stack-diagram**
+- Se invoca pidiendo un diagrama de arquitectura, stack o infraestructura, o con `/stack-diagram`.
+- Instalación según su README: `npx skills add caru-ini/stack-diagram`. Requiere Python 3.9 o superior y red para descargar los logos; el PNG necesita además Playwright con Chromium.
+- ⚠️ **Compartir en la galería:** al terminar un diagrama ofrece publicarlo en `https://stacks.caru.moe`, un sitio **público** del autor. Solo `scripts/share.py submit` envía datos (los dos PNG, título, tecnologías, nombre a mostrar y, si quieres, tu usuario de GitHub), y la skill indica pedir dos confirmaciones; esa confirmación está en las instrucciones, no en el script. **No publiques diagramas de sistemas internos o de clientes.**
+- Revisión de seguridad: se leyó `skills/stack-diagram/` en el commit `1b37594` (2026-11-23) y no se encontró código malicioso. No se revisaron la web de la galería (`site/`, no se instala), el zip de Releases ni el paquete `skills` de npm. La instalación trae la versión más reciente, que puede diferir de la revisada.
 
 **impeccable**
 - Se activa sola ante pedidos de diseño o mejora de interfaces (UX, jerarquía, tipografía, color, movimiento, accesibilidad, responsive), o con `/impeccable`.
