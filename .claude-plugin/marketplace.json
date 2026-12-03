@@ -18,7 +18,7 @@
     {
       "name": "my-messages",
       "source": "./plugins/my-messages",
-      "description": "Resalta tus mensajes en el chat con fondo y barra lateral ámbar."
+      "description": "Resalta tus mensajes con fondo y barra lateral ámbar, y etiqueta las respuestas de Claude."
     }
   ]
 }

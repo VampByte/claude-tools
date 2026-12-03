@@ -1,6 +1,6 @@
 # Estilo del chat de Claude Code
 
-Cómo replicar en otro portátil Windows el aspecto del chat: skin `opencode`, caja ámbar en tus mensajes, negritas naranjas y reglas de formato.
+Cómo replicar en otro portátil Windows el aspecto del chat: skin `opencode`, caja ámbar en tus mensajes, etiqueta ◆ Claude en las respuestas, negritas naranjas y reglas de formato.
 
 > ⚠️ Esta guía **no se ha probado en un segundo portátil**. Las versiones probadas en el equipo original son `skins` 0.5.14, Claude Code 2.1.331 / 2.1.332 y la terminal Herdr app.
 
@@ -13,7 +13,7 @@ claude plugin marketplace add hellosverre/claude-skins
 claude plugin install skins@hellosverre-mods
 ```
 
-## 2. Caja ámbar en tus mensajes
+## 2. Caja ámbar y etiqueta ◆ Claude
 
 1. Instala el mod `my-messages` siguiendo [`my-messages.md`](my-messages.md).
 2. No te saltes el paso de `prependPlugins`: con `skins` instalado, sin él la caja no aparece.
@@ -115,7 +115,7 @@ Abre una sesión nueva y comprueba:
 | Parte | Cómo verificar | Cómo deshacer |
 | --- | --- | --- |
 | `skins` | `claude plugin list` lo muestra enabled | `claude plugin uninstall skins@hellosverre-mods` |
-| Caja ámbar | Envías un mensaje y sale en la caja ámbar | Desinstala `my-messages` y quita su id de `prependPlugins` |
+| Caja ámbar y etiqueta | Envías un mensaje: sale en la caja ámbar y la respuesta lleva **◆ Claude** | Desinstala `my-messages` y quita su id de `prependPlugins` |
 | Skin `opencode` | Los títulos salen en morado y el código en verde | `/skin tokyo-night` |
 | Negritas naranjas | Pides una respuesta con una negrita en un párrafo y sale naranja | Copia `prose.tsx.orig` sobre `prose.tsx` (en la carpeta `hooks` de `skins`, la ruta que muestra el script) y ejecuta `/reload-plugins` |
 | Reglas de formato | Una respuesta larga usa títulos, iconos y tablas | Borra el bloque de `~/.claude/CLAUDE.md` |

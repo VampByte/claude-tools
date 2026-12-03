@@ -1,16 +1,18 @@
-# my-messages: resalta tus mensajes en el chat
+# my-messages: distingue tus mensajes y las respuestas de Claude
 
 Guía del mod [`my-messages`](../plugins/my-messages), que se instala desde el marketplace `claude-tools` de este repo.
 
 ## Qué hace
 
-Redibuja **solo tus mensajes** (`ui.render` sobre `UserMessage`, con origen `composer` o `bridge`, es decir, terminal o Remote Control):
+**Tus mensajes:** los redibuja (`ui.render` sobre `UserMessage`, con origen `composer` o `bridge`, es decir, terminal o Remote Control):
 
 - Barra lateral ámbar `#e0a82e`.
 - Fondo `#4a3b12` y texto blanco `#ffffff`.
 - Una línea de padding arriba y abajo, y una línea de margen por fuera.
 
-Las respuestas de Claude, las notificaciones y los mensajes de otras sesiones no cambian.
+**Respuestas de Claude** (desde la versión 0.1.1): pone la etiqueta **◆ Claude** encima de cada respuesta (`ui.render` sobre `AssistantMessage`, solo en el primer bloque de la respuesta), en morado `#9d7cd8`, negrita y con una línea de margen arriba. La respuesta se sigue dibujando igual, así que se conserva lo que haga `skins`.
+
+Las notificaciones y los mensajes de otras sesiones no cambian.
 
 ## Requisitos
 
@@ -53,15 +55,25 @@ Las respuestas de Claude, las notificaciones y los mensajes de otras sesiones no
 
 5. Reinicia la sesión: sal y ejecuta `claude --resume` (o abre una nueva). Sin `skins`, basta con `/reload-plugins`. No se probó que `/reload-plugins` aplique el orden de `prependPlugins`.
 
+## Actualizar una instalación existente
+
+```
+claude plugin marketplace update claude-tools
+claude plugin update my-messages@claude-tools
+```
+
+Después reinicia Claude Code. `prependPlugins` sigue igual y sigue siendo necesario con `skins`. Si instalaste el mod desde otro marketplace, usa su nombre en lugar de `claude-tools`.
+
 ## Verificación
 
 1. `claude plugin list` muestra `my-messages` como enabled.
 2. Envía un mensaje: debe verse dentro de la caja ámbar.
+3. La respuesta de Claude debe llevar encima la etiqueta **◆ Claude**.
 
 ## Personalizar
 
 1. Edita `plugins/my-messages/hooks/register.tsx`:
-   - Colores: constantes `BAR`, `BG` y `FG`, al inicio del archivo.
+   - Colores: constantes `BAR`, `BG`, `FG` y `REPLY` (color de la etiqueta), al inicio del archivo.
    - Espaciado: `paddingY` (dentro de la caja) y `marginTop` / `marginBottom` (fuera).
 2. Actualiza el plugin y ejecuta `/reload-plugins`, o abre una sesión nueva.
 
