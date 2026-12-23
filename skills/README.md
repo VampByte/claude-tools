@@ -7,6 +7,7 @@ Skills en formato `SKILL.md` (estándar "Agent Skills"). El mismo archivo funcio
 | Skill | Qué hace |
 | --- | --- |
 | [`entrevistador-procesos`](entrevistador-procesos) | Te entrevista para definir con claridad un proceso, workflow, automatización o proyecto antes de construirlo. |
+| [`figma-a-elementor`](figma-a-elementor) | Pasa un diseño de Figma a WordPress con widgets básicos de Elementor (no Atomic). Exige los conectores de Figma y EMCP; se invoca con `/figma-a-elementor`. Trae `verificar.mjs` (revisión en 5 anchos; Node 22+ y Chrome) junto a `SKILL.md`, y el instalador copia ambos. Solo Claude Code: no se probó en opencode. Nombra herramientas internas de USIL (USIL Utilities). |
 | [`humanizador`](humanizador) | Reescribe textos generados por IA para que suenen naturales, directos y creíbles. |
 | [`optimizador-prompts`](optimizador-prompts) | Convierte ideas desordenadas o prompts flojos en prompts claros y estructurados para cualquier herramienta de IA. |
 | [`presentaciones-visuales`](presentaciones-visuales) | Crea presentaciones HTML modernas, listas para el navegador, a partir de una idea o documento. |

@@ -121,6 +121,12 @@ class SkillsTest(Base):
         d = self.rutas.claude_skills / "presentacion-proyecto"
         self.assertEqual([f.name for f in d.iterdir()], ["SKILL.md"])
 
+    def test_figma_a_elementor_copia_sus_dos_archivos(self):
+        SkillsClaude().instalar(self.rutas, self.sis, self.ui)
+        d = self.rutas.claude_skills / "figma-a-elementor"
+        self.assertEqual(sorted(f.name for f in d.iterdir()), ["SKILL.md", "verificar.mjs"])
+        self.assertFalse((self.rutas.opencode_skills / "figma-a-elementor").exists())
+
     def test_skill_modificada_se_actualiza_con_backup(self):
         c = SkillsOpencode()
         c.instalar(self.rutas, self.sis, self.ui)
@@ -133,7 +139,7 @@ class SkillsTest(Base):
 
     def test_instala_solo_las_elegidas(self):
         c = SkillsClaude()
-        ui = InterfazFalsa(elegir=[1, 2])  # humanizador y jsk-opencode
+        ui = InterfazFalsa(elegir=[2, 3])  # humanizador y jsk-opencode
         registro = c.instalar(self.rutas, self.sis, ui)
         self.assertEqual(len(registro), 2)
         self.assertTrue((self.rutas.claude_skills / "humanizador").exists())
@@ -157,7 +163,7 @@ class SkillsTest(Base):
     def test_opencode_no_lleva_jsk_opencode(self):
         self.assertNotIn("jsk-opencode", SkillsOpencode().skills)
         self.assertEqual(len(SkillsOpencode().skills), 6)
-        self.assertEqual(len(SkillsClaude().skills), 7)
+        self.assertEqual(len(SkillsClaude().skills), 8)
 
 
 class CleanViewTest(Base):
@@ -218,7 +224,7 @@ class DesinstalarTest(Base):
     def test_skills_solo_las_elegidas_y_con_backup(self):
         c = SkillsClaude()
         c.instalar(self.rutas, self.sis, self.ui)
-        registro = c.desinstalar(self.rutas, self.sis, InterfazFalsa(elegir=[0, 1]))
+        registro = c.desinstalar(self.rutas, self.sis, InterfazFalsa(elegir=[0, 2]))
         self.assertEqual(len(registro), 2)
         self.assertFalse((self.rutas.claude_skills / "entrevistador-procesos").exists())
         self.assertFalse((self.rutas.claude_skills / "humanizador").exists())

@@ -9,7 +9,7 @@ from ..comun import REPO, Rutas, backup, quitar
 from . import Estado
 
 SKILLS_REPO = REPO / "skills"
-TODAS = ["entrevistador-procesos", "humanizador", "jsk-opencode",
+TODAS = ["entrevistador-procesos", "figma-a-elementor", "humanizador", "jsk-opencode",
          "optimizador-prompts", "presentacion-proyecto", "presentaciones-visuales", "verificador-datos"]
 
 
@@ -102,7 +102,8 @@ class SkillsClaude(_CopiaSkills):
 class SkillsOpencode(_CopiaSkills):
     nombre = "Skills de opencode"
     icono = "🤖"
-    skills = [s for s in TODAS if s != "jsk-opencode"]
+    # jsk-opencode usa opencode; figma-a-elementor exige los conectores de Figma y EMCP de Claude (no probada en opencode).
+    skills = [s for s in TODAS if s not in ("jsk-opencode", "figma-a-elementor")]
 
     def destino(self, rutas):
         return rutas.opencode_skills
